@@ -1,0 +1,169 @@
+#1|Legényes|AP 7585/k/1|ABB|ABB||ABB|ABB
+A: a a° | e e | H H° | e E7 | a a | a° a° | H H7 | e e
+B1: D G7 | C D7 | G G7 | C C | E E7 | H H | E E | a E a
+B2: D G7 | C D7 | G G7 | C C | E E7 | a H7 | E E E7 | a E a
+#2|„Következik egy legényes a csávóknak” (Farkas János kontrázik)|Mgt 4874/B/15|AB|ABK|ABB
+A: A E | A A | A E | A A | A E | A A | E E | A A
+B: A G | G G | G7 G7 | C C | C G | C E | A E | A A
+K: A E | A A | E E | A A | E E | A A | E E | A A
+#3|„Közös legényes”|AP 7588/c|A1 A2 B1 B2 … K1 K2 K3 | A1 A2
+A1: G G7 | C D7 | G G7 | C C | d E7 | a H7 | E E E7 | a E a
+A2: G G | D D | gisz° G7 | C C | E E | H7 H7 | E7 E7 | a E a
+B1: G G7 | C D7 | G G7 | C D7 | G G7 | C a° | E E E7 | a E a
+B2: G G7 | C D7 | G G7 | C G7 C | C E7 | a H7 | E7 E7 | a E a
+K1: A E7 | A H7 | E E7 | A H7 | E E7 | A H7 | E E7 | A E A
+K2: A E7 | A H7 | E E7 | A H7 | E E7 | A H7 | E E7 | A E A
+K3: A E7 | A A | E E | A A | D D | E A H7 | E E7 | A E A
+#4|„Legényes” Tánckíséret|AP 7584/l|ABB|ABB|ABB|ABB
+A: d d | d d | d E7 | A A7 | d d | d E7 | A E7 | A A
+B1: G G | G7 G7 | C g | d G7 | C a° | E E | E7 E7 | a a
+B2: G G | G7 G7 | C g | d G7 | C a° | E E | E7 E7 | a A7
+#5|„Sűrű román legényes”|AP 7587/l|ABB|ABB
+A: C C | C D7 | G G7 | C C | G G7 | C D7 | G G7 | C C
+B1: G G7 | C D7 | G G7 | C C | G E7 | a H7 | E gisz° | a E a
+B2: G G7 | C D7 | G G7 | C C | G E7 | a H | E E7 | a E7 a
+#6|„Legényes következik a Piculáé”|AP 7586/g|AABB|AABBB||AA|B
+A: G G | G A7 | D D7 | G G | H H7 | e Fisz7 | H H7 | e e
+B: G G7 | C D7 | G G7 | C C | E E | a H7 | E E E7 | a E a
+#7|„Legényes” („Aladáré, szászfenesi legényes”)|AP 7588/b|Dallam (A1 A2 B) | brácsa: K1 K1 K2 K2 K1 K2
+A1: a a | a a | a H7 | E E | E H | E H | E E7 | a a
+A2: a F | F F | F H7 | E E | E E | E E | E gisz° | a a
+B: G G7 | C D7 | G G7 | C C | C E7 | a a° | E E7 | a a
+K1: A E | A A | E E7 | A H | E E7 | A H | E E7 | A E A
+K2: A A | D D | Fisz7 Fisz | h h | E H | E E | E E7 | A E A
+#8|Legényes Tánckíséret|AP 7588/d/3|AABB
+A1: a a | a H7 | E E | a a | a E | H H | E E7 | a a
+A2: a a | a a | E E | a a | a E | H H | E E7 | a a
+B: G G7 | C D7 | G G7 | C D7 | G G7 | C a° | E E E7 | a E a
+#9|„Legényes”|AP 7585/h|brácsa: AABB|AABB|AABB (hegedű: AABC|AABC|AADC)
+A1: x x | fisz Fisz7 | h h | h h | H H | H H | H7 a° | E E7
+A2: A Cisz | fisz Fisz7 | h Fisz7 | h h | H H | H H | H H | E E
+B1: D D | a° a° | A G | Fisz Fisz7 | h H | E E | E E7 | A A7
+B2: D D | a° a° | A G | Fisz Fisz7 | h H | E E | E E7 | A E A
+V1 (brácsavariáció): A Cisz | fisz Fisz7 | h G | h h | H H | H H | H H | E E7
+V2 (brácsavariáció): A G | Fisz Fisz7 | h h | h h | H H | H H | H H | E A7
+#10|„Egy pár tánc Magyarlónán” Legényes|AP 7584/f|AB|AB|AB
+A: A Cisz | fisz H7 | E gisz° | A A | A E | A fisz | E E7 | A E A
+B: E E | A Fisz | h Fisz7 | h H7 | E H | E E | E E E7 | A E A
+#11|Legényes|AP 7588/f/1|ABCCKKC (az A és B rész nincs külön lejegyezve)
+C: D D | D d | A G | Fisz Fisz | E E | E H | E E | A E A
+K: A E | A H | E E | A A7 | D E | A H7 | E E7 | A A
+#12|Legényes|AP 7588/f/2|brácsa: A B A K1 K1 K2 K1 K1 C C
+A: A A | A A | H H | H H | E E7 | A H7 | E E7 | A E A
+B: A A | D D | A G | H H | E H | E a° | E E | A E A
+K1: A E | A H | E E | A A7 | D E | A H7 | E E7 | A A
+K2: A E | A A | Fisz Fisz | h H | E E | E H | E E7 | A E A
+C: D D | D a° | A G | Fisz Fisz | E E | E H | E E | A E A
+#13|Legényes|AP 7585/k/2|A1 A2 B1 B2 | A3 B3
+A1: a a | a a | H H | E E7 | a E7 | a H | E7 E7 | a a
+A2: a E | a A7 | d d | E7 E7 | a a | H H | E E7 | a D7
+B1: G G7 | G G | a a | H H | E H | E E | E7 E7 | a D7
+B2: F F | gisz° gisz° | a E | a H7 | E H7 | E7 E7 | E7 E7 | a a
+A3: a a | a a | E E7 | a A7 | d d | H H | E7 E7 | a a
+B3: d G7 | G gisz° | a a | H H | E E | E E | E E7 | a
+#14|„Legényes a Puli Károlyé”|AP 7587/c|AABCCK1K2|AABC
+A: C G7 | C D7 | G G7 | C C | C G7 | C D7 | G G7 | C C
+B: C C | C F | G G7 | C D7 | G C | D7 D7 | G G7 | C C
+C: c G7 | c c | f D7 | G G | d° d° | D7 D7 | G G7 | c c
+K1: C G7 | C D7 | G G7 | C D7 | G G7 | C D7 | G G7 | C G7 C
+K2: C G7 | C D7 | G G7 | C G7 C | C G7 | C D7 | G G7 | C G7 C
+#15|„Legényes a Puli Gyurié”|AP 7587/a|ABB|ABBB|A|B (javított változat: a brácsás a felvételen végig fél ütemmel eltolva kísér)
+A: c c | f D7 | G G7 | c c | c G7 | c D7 | G G7 | c c
+B: B B7 | Esz F7 | B B7 | Esz Esz | B G7 | c D7 | G G7 | c c
+#16|„Legényes a Dondujé”|AP 7586/h|brácsa: A B B | A B C D C D | A B B C D C D D D | A B B C D D
+A: A A | D D | A A | D D | D D | D E7 | A A7 | D A7 D
+B: A A | D D | A A | D D | Fisz Fisz | gisz° gisz° | Fisz Fisz Fisz7 | h Fisz7 h
+C: A A | D E7 | A A | D D7 | G A7 | D E7 | A A7 | D D
+D: D A | D E7 | A A | D D | Fisz Fisz7 | h gisz° | Fisz Fisz Fisz7 | h Fisz7 h
+#17|Legényes Tánckíséret|AP 7584/i|AABB
+A: B C7 | F G7 | g C7 | F F | F A7 | d E7 | A A7 | d A d
+B: B C7 | F G7 | C C | F F | A A7 | d E7 | A A7 | d A d
+C1: C g° | F G | B C7 | F F | A A7 | d E7 | A A A7 | d d
+C2: C g° | F G | B C7 | F F | B B | E7 E7 | A A7 | d B d
+D: B B | G G7 | C g° | C C7 F F7 | B gisz° | F G7 | C g° | F F
+#17form|ABB|AACDCCBDCC
+#18|„Legényes”|AP 7585/a|ABB|AB|ABB|ABBB|ABB
+A: B g° | F G7 | C g° | F F7 | B A7 | d E7 | A A7 | d A d
+B: g C7 | F G7 | C C7 | F F | A A7 | d E7 | A A7 | d A d
+#19|Legényes „a Mundrucé”|AP 7587/j|ABB|AB
+A1: D D | G G | D D7 | G G | G D7 | G E7 | A A7 | D D
+A2: D7 D7 | G G | D7 D7 | G G | D7 D7 | G E7 | A A7 | D D
+B: d d | d d | G gisz° | A A | E E | A A | A A7 | d d
+#20|„A létai legényes a rézhúron” (lókotta)|AP 15044/c|AABB|ABv
+A1: D A | D D | A A | A A | A A | D D | A A7 | D D
+A2: x x | x x | A A | A A | A A | A A | A7 A7 | D D
+B: D D | D D | G G | G G | A A | A A | A A | D D | D D | D D | A7 A7 | A7 A7 | A A | A A | A A | D D
+#21|„Szászfenesi Blág Jani legényese”|AP 7588/a (= AP 7587/d)|AAB|BK|AAB
+A: D C | H H7 | e H7 | e E7 | A E | A E | A A7 | D D
+B: D D | D D7 | G a° | e E7 | A E | A E | A A7 | D A7 D
+K: D A7 | D E7 | A A7 | D D | D A7 | D E7 | A A7 | D D
+#22|„Legényes”|AP 7584/k|brácsa: A A B B K1 K2 K1 K2 K3 K4
+A1: x x | G G | D7 D7 | G G | D D7 | G E7 | A A7 | D D
+A2: D D7 | G A7 | D D7 | G G | D D7 | G E7 | A A7 | D D
+B1: D D | G G | D7 D7 | G G | D7 D7 | G E7 | A A7 | D D
+B2: D D7 | G G | D D7 | G G | D D7 | G E7 | A A7 | D D
+K1: A A7 | D E7 | A A7 | D E7 | A A7 | D E7 | A A7 | D D
+K2: A A7 | D E7 | A A7 | D E7 | A A7 | D E7 | A E A A7 | D D
+K3: A A7 | D E7 | A A7 | D E7 | A g° | D E7 | A g° | D D
+K4: G gisz° | D E7 | A A7 | D E7 | A A7 | D E7 | A A7 | D A D
+#23|„Szapora legényes a prosztó gádzsóknak” (lókotta)|Mgt 4874/A/36|A Av B C Cv K C
+A1: D D | G G | G D | G G | D D | G G | A A | D D
+A2: D D7 | G G | D D7 | G G | D D7 | G G | A A | D D
+B: D D7 | G G | D D7 | G G | D D7 | G G | A A | D D
+C1: D A | D D | A A | D D | A A | D D | A A | D D
+K: A A | A A | A A | D D | A A | A A | A A | D D
+C2: A A7 | D D | A A7 | D D | A A7 | D D | A A | D D
+#24|„Egy szép legényes Szentlászlóról Makutyai Jenőnek” (lókotta)|AP 15044/d|AAB|CBBv
+A: D D7 | G G | D D7 | G G | D D | G G | A A | D D
+B1: D D | D D | A A | D D | A A | D D | A A | D D
+C1: A A | A D | D D | A A | A A7 | A7 A7 | A7 A7 | D D
+C2 (zárójeles változat): D D | G G | E E | A A | D D | G G | A A | D D
+B2: A A7 | D D | A A | D D | A A | D D | A A | D D
+#25|„Legényes a lónai Simsié”|AP 7587/f|AB|ABB
+A: D D | E E7 | A A7 | D D | D A7 | D E7 | A A7 | D D
+B: D A7 | D E7 | A A7 | D E7 | A A7 | D E7 | A A A7 | D D
+#26|„Kis Pali legényese Vistából”|AP 7611/a|AAB|AAB|AAC|AC
+A: d A7 | d E7 | A A7 | d d | B B | E7 E7 | A A7 | d d
+B: D A | D D | A A | D D | A A7 | D E7 | A A7 | D D
+C: d A7 | d E7 | A A | d d | B B | E7 E7 | A A7 | d d
+#27|„Legényes a Kis Palié”|AP 7587/h|AB|AC|AA|
+A: D A7 | D E7 | A A | D D | D g° | D gisz° | A g° | D D
+B: D D | D D | G A7 | D D | D G | E7 E7 | A A | D D
+C: D A7 | D E7 | A A7 | D E7 | A g° | D E7 | A A A7 | D D
+#28|„Legényes a Kis Palié”|AP 7587/b|brácsa: A A B B | A A B B K1 K2
+A: D D | D A7 | D E7 | A A7 | D D7 | G E7 | A g° | D D
+B: G g° | D E7 | A E | A A | A A7 | D E7 | A A7 | D D
+K1: A A7 | D E7 | A A7 | D D | A A | E E7 | A A7 | D D
+K2: A A7 | D E7 | A A7 | D D | A A7 | D E7 | A A7 | D D
+#29|Legényes „Bánffyhunyadi Csipás Ferié”|AP 7587/i|A B1 B2 | A B1 B2
+A: D D | D E7 | A A7 | D D | D D | G E7 | A A A7 | D A7 D
+B1: D D | H H | e H | e E7 | A E | A A | A7 A7 | D D
+B2: D C | H H7 | e H7 | e E7 | A E | A A | A7 A7 | D D
+#30|„Járaviziről román legényes”|AP 7587/k|AABB|AABB
+A1: D D | D E7 | A E7 | A E7 | A A | A7 A7 | A A | D D
+A2: D D | D E7 | A E7 | A A | A E | A A | A7 A7 | D D
+B1: H H | e e | H H | e e | A E7 | A A | A A7 | D D
+B2: H H7 | e g° | H H7 | e E7 | A A7 | D E7 | A A7 | D D
+#31|„Közös legényes” (legényes folyamat)|AP 7588/d/1|AABB|AABB  (harmóniailag azonos a 7. legényes dallamrészével)
+A1: a a | a a | a H7 | E E | E H | E H | E E7 | a a
+A2: a F | F F | F H7 | E E | E E | E E | E gisz° | a a
+B: G G7 | C D7 | G G7 | C C | C E7 | a a° | E E7 | a a
+#32|Legényes (legényes folyamat)|AP 7588/d/2|AABB|AB  (azonos a 3. legényes A1–A2–B1 részével)
+A1: G G7 | C D7 | G G7 | C C | d E7 | a H7 | E E E7 | a E a
+A2: G G | D D | gisz° G7 | C C | E E | H7 H7 | E7 E7 | a E a
+B: G G7 | C D7 | G G7 | C D7 | G G7 | C a° | E E E7 | a E a
+#33|Legényes (legényes folyamat; 33. = 34.)|AP 7588/d/3 = AP 7588/e/1|AABBB|AAB  (azonos a 8. legényessel)
+A1: a a | a H7 | E E | a a | a E | H H | E E7 | a a
+A2: a a | a a | E E | a a | a E | H H | E E7 | a a
+B: G G7 | C D7 | G G7 | C D7 | G G7 | C a° | E E E7 | a E a
+#35|Legényes („Piculáé”, legényes folyamat)|AP 7588/e/2|A Av B B B  (azonos a 6. legényessel)
+A: G G | G A7 | D D7 | G G | H H7 | e Fisz7 | H H7 | e e
+B: G G7 | C D7 | G G7 | C C | E E | a H7 | E E E7 | a E a
+#36|Legényes („Aladáré”, legényes folyamat)|AP 7588/e/3 = AP 7587/e|A Av B B  (azonos a 7. legényes dallamrészével)
+A1: a a | a a | a H7 | E E | E H | E H | E E7 | a a
+A2: a F | F F | F H7 | E E | E E | E E | E gisz° | a a
+B: G G7 | C D7 | G G7 | C C | C E7 | a a° | E E7 | a a
+#37|Legényes (legényes folyamat)|AP 7588/e/4 = AP 7588/c|A Av B B B  (azonos a 3. legényes A1–A2–B1 részével)
+A1: G G7 | C D7 | G G7 | C C | d E7 | a H7 | E E E7 | a E a
+A2: G G | D D | gisz° G7 | C C | E E | H7 H7 | E7 E7 | a E a
+B: G G7 | C D7 | G G7 | C D7 | G G7 | C a° | E E E7 | a E a

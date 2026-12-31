@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gyakorló sablonok brácsára</title>
+<meta name="claude:search" content="Brácsa akkordkíséret gyakorló három fejezetben: hét csárdás- és nótasablon tizenegy hangnemben; Könczei Bálint népzenei összhangzattanának gyakran ismétlődő akkordkörei (dúrbéli és mollbéli modulok, váltódomináns, mellékdominánsok, mollbéli VII–III) transzponálva; és 36 magyarlónai legényes lókottája Culi János „Kucsi” és Farkas János brácsakísérete alapján, ZTI archív jelzetekkel és felvétel-linkekkel. Brácsa fogólap első fekvésben, számolt kettősfogásokkal (a háromhúros kontrás lejegyzéseknél G–D–A fogólap hármasfogásokkal), lejátszás lassú és friss csárdás, legényes dűvő és kitartott ritmusban, bőgővel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c0f);--ink:light-dark(#1d1215,#f4ecee);--mut:light-dark(#62555a,#b9a9ae);--wine:#5e1426;--soft:light-dark(#f6eef0,#24161b);--line:light-dark(#e0d2d6,#3d2a31);--gold:#f2a900;--gold2:light-dark(#9a6b00,#ffc94d);--ebony:#1c1719;--link:light-dark(#7a1a33,#ff9db4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+a{color:var(--link)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input{font:600 15px Archivo,system-ui,sans-serif}
+button{color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+button.go{background:var(--gold);border-color:var(--gold);color:#2b1d00}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+select{font-size:16px;min-height:44px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--wine);color:#fff;padding:18px 0 0}
+header h1{font-size:clamp(28px,5.5vw,46px);font-weight:800}
+header p{margin:6px 0 0;max-width:72ch;color:#f1dde2}
+nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+nav button{border:0;border-radius:10px 10px 0 0;background:transparent;color:#f1dde2;font-weight:700;font-size:16px;padding:0 16px;min-height:48px;white-space:nowrap}
+nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+
+main{padding:18px 0 40px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media(min-width:960px){.lay{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick.one{grid-template-columns:minmax(0,1fr)}
+.pick label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.chips button{min-width:44px;padding:0 10px}
+.chips .lbl{flex-basis:100%;font-size:13px;font-weight:600;color:var(--mut);margin-top:4px}
+.tname{margin:14px 0 0;font-size:clamp(22px,3.6vw,32px);font-weight:800}
+.tname small{display:block;font-size:15px;font-weight:500;color:var(--mut);margin-top:6px;line-height:1.4}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.seq>button{padding:4px 10px;line-height:1.15;min-width:58px}
+.seq>button span{display:block;font-size:12px;font-weight:500;opacity:.8}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0 6px}
+@media(min-width:620px){.bars{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bar{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+.bar .no{position:absolute;top:1px;left:4px;font-size:10px;color:var(--mut);font-weight:600}
+.bar button{flex:1 1 0;border:0;border-radius:0;border-left:1px solid var(--line);min-height:48px;padding:12px 2px 4px;font-size:15px;font-weight:700;line-height:1.05;background:transparent}
+.bar button:first-of-type{border-left:0}
+.bar button.h{color:var(--mut);font-weight:500}
+.bar button.r{color:var(--mut)}
+.bar button.c8{font-size:13px}
+.bar button span{display:block;font-size:10.5px;font-weight:500;opacity:.8;margin-top:2px}
+.bar button[aria-pressed=true]{background:var(--wine);color:#fff}
+.bar button.ev{background:var(--soft)}
+.bar button.ev[aria-pressed=true]{background:var(--wine)}
+.sline{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--mut);margin-top:4px}
+.board{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+.board svg{width:100%;max-width:340px;height:auto;display:block}
+.nfo h3{font-size:24px;font-weight:800;margin:2px 0 8px}
+.nfo h3 span{font-size:16px;font-weight:500;color:var(--mut)}
+.nfo p{margin:0 0 8px;font-size:15px}
+.nfo .k{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.leg{font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+
+.play{background:var(--soft);border-radius:12px;padding:16px}
+.play h2{font-size:22px;font-weight:800;margin-bottom:10px}
+.rh{display:flex;flex-wrap:wrap;gap:6px}
+.rh p{flex-basis:100%;margin:6px 0 0;font-size:14px;color:var(--mut)}
+.tp{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.tp input[type=range]{flex:1;min-width:150px;accent-color:var(--wine)}
+.tp b{font-size:22px;font-weight:800;min-width:48px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;margin:4px 0 14px}
+.chk input{width:20px;height:20px;accent-color:var(--wine);flex:none}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ext{margin-top:22px}
+.ext h2{font-size:20px;font-weight:800;margin:0 0 8px}
+.ext h3{font-size:16px;font-weight:800;margin:16px 0 6px}
+.ext p,.ext li{font-size:15px;margin:0 0 8px}
+.ext ul{padding-left:20px;margin:0 0 8px}
+.ext table{width:100%;border-collapse:collapse;font-size:15px}
+.ext td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ext td:first-child{font-weight:700;white-space:nowrap;width:5.5em}
+.ext tr.cur td{background:var(--soft)}
+.ext td button{min-height:36px;padding:0 8px;font-size:13px;border-width:1px}
+.src{border-left:4px solid var(--gold);padding:8px 12px;background:var(--soft);border-radius:0 8px 8px 0;font-size:14px}
+.src p{font-size:14px!important}
+.tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:4px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Gyakorló sablonok brácsára</h1>
+<p>Akkordmenetek gyakorlása első fekvésben kettősfogásokkal.</p>
+<nav id="tabs" aria-label="Fejezetek">
+<button data-c="sab" aria-pressed="true">Sablonok</button>
+<button data-c="kon" aria-pressed="false">Könczei-akkordkörök</button>
+<button data-c="leg" aria-pressed="false">Legényesek</button>
+</nav>
+</div></header>
+
+<main><div class="w lay">
+<section>
+<div id="ctl"></div>
+<h2 class="tname" id="tname"></h2>
+<div id="seq"></div>
+<div class="board">
+<svg id="fb" viewBox="0 0 320 360" role="img" aria-label="Fogólap, első fekvés"></svg>
+<div class="nfo" id="nfo"></div>
+</div>
+<div class="leg"><span><span class="dot" style="background:var(--gold)"></span>fogott hang, benne az ujjszám</span><span><span class="dot" style="border:1.5px dashed var(--mut);width:8px;height:8px"></span>előző fogás</span><span>Akkordjelek: nagybetű = dúr, kisbetű = moll, 7 = domináns szeptim, ° = szűkített szeptim</span></div>
+</section>
+
+<section>
+<div class="play">
+<h2>Kíséret</h2>
+<div class="rh" id="rh"></div>
+<div class="tp"><label for="tempo">Tempó</label><input type="range" id="tempo" min="50" max="180" step="2" value="84"><b id="bpm">84</b></div>
+<label class="chk"><input type="checkbox" id="loopk"> <span id="loopl"></span></label>
+<div class="btns">
+<button class="go" id="start">Lejátszás</button><button id="one">Akkord megszólaltatása</button>
+<button id="prev">← Előző akkord</button><button id="next">Következő akkord →</button>
+</div>
+</div>
+<div class="ext" id="ext"></div>
+</section>
+</div></main>
+
+<script>
+{
+const LET=['C','D','E','F','G','A','H'],NAT=[0,2,4,5,7,9,11];
+const nm=(L,a)=>{const l=LET[L];if(!a)return l;if(a===1)return l+'isz';if(a===2)return l+'iszisz';if(a===-1)return l==='E'?'Esz':l==='A'?'Asz':l==='H'?'B':l+'esz';return l==='E'?'Eszesz':l==='A'?'Aszasz':l==='H'?'Heszesz':l+'eszesz'};
+const pcOf=(L,a)=>((NAT[L]+a)%12+12)%12;
+const at=(L,a,ls,st)=>{const LL=(L+ls)%7,t=(pcOf(L,a)+st)%12;let d=((t-NAT[LL])%12+12)%12;if(d>6)d-=12;return{L:LL,a:d}};
+const Q={maj:{iv:[0,4,7],sx:''},min:{iv:[0,3,7],sx:''},d7:{iv:[0,4,7,10],sx:'7'},o7:{iv:[0,3,6,9],sx:'°'}};
+const ROLE=['alap','terc','kvint','szeptim'],LS=[0,2,4,6];
+const KEYS={dur:[['C',0,0],['G',4,0],['D',1,0],['A',5,0],['F',3,0],['B',6,-1]],moll:[['a',5,0],['d',1,0],['g',4,0],['e',2,0],['c',0,0]]};
+const keyName=(mode,k)=>{const x=KEYS[mode][k];return mode==='dur'?x[0]+'-dúr':x[0]+'-moll'};
+
+function mk(L,a,q,lab){const tones=Q[q].iv.map((iv,i)=>({...at(L,a,LS[i],iv),role:ROLE[i]}));tones.forEach(x=>{x.pc=pcOf(x.L,x.a);x.n=nm(x.L,x.a)});const n=nm(L,a);return{q,lab,name:((q==='min'||q==='o7')?n.toLowerCase():n)+Q[q].sx,tones,rpc:pcOf(L,a)}}
+
+/* ---------- 1. Sablonok ---------- */
+const D=(l,s,q,lab)=>({l,s,q,lab});
+const T={dur:[
+{id:'A',n:'Alap',f:'I – IV – V7 – I',c:[D(0,0,'maj','I'),D(3,5,'maj','IV'),D(4,7,'d7','V7'),D(0,0,'maj','I')]},
+{id:'B',n:'Váltódomináns-lánc',f:'I – VI7 – II7 – V7 – I',c:[D(0,0,'maj','I'),D(5,9,'d7','VI7'),D(1,2,'d7','II7'),D(4,7,'d7','V7'),D(0,0,'maj','I')]},
+{id:'C',n:'Nótás zárlat',f:'I – I7 – IV – iv – I – V7 – I',c:[D(0,0,'maj','I'),D(0,0,'d7','I7'),D(3,5,'maj','IV'),D(3,5,'min','iv'),D(0,0,'maj','I'),D(4,7,'d7','V7'),D(0,0,'maj','I')]},
+{id:'D',n:'Szűkített átvezetés',f:'I – #I°7 – ii – V7 – I',c:[D(0,0,'maj','I'),D(0,1,'o7','#I°7'),D(1,2,'min','ii'),D(4,7,'d7','V7'),D(0,0,'maj','I')]}],
+moll:[
+{id:'E',n:'Moll alap',f:'i – iv – V7 – i',c:[D(0,0,'min','i'),D(3,5,'min','iv'),D(4,7,'d7','V7'),D(0,0,'min','i')]},
+{id:'F',n:'A szubdomináns dominánsával',f:'i – I7 – iv – V7 – i',c:[D(0,0,'min','i'),D(0,0,'d7','I7'),D(3,5,'min','iv'),D(4,7,'d7','V7'),D(0,0,'min','i')]},
+{id:'G',n:'Váltódominánssal',f:'i – II7 – V7 – i',c:[D(0,0,'min','i'),D(1,2,'d7','II7'),D(4,7,'d7','V7'),D(0,0,'min','i')]}]};
+const TIP={'I':'Tonika: nyugalmi pont.','i':'Moll tonika.','IV':'Szubdomináns: elindul a menet.','iv':'Mollszubdomináns: a nóták „sóhajtó” színe. Dúrban a IV terce félhangot lép lefelé.','ii':'II. fok: előkészíti a dominánst (II–V).','II':'II. fok: előkészíti a dominánst (II–V).','V7':'Domináns szeptim: a terc és a szeptim félhangonként old a tonikába.','V':'Domináns.','VI7':'Váltódomináns (a II. fok dominánsa): a lánc első láncszeme.','II7':'Váltódomináns (V/V): a domináns dominánsa.','I7':'A tonika szeptimmel: a IV. fok dominánsává válik, oda húz.','#I°7':'Szűkített szeptim: minden hangja félhangot lép a következő akkordba.','ᵥD':'Váltódomináns: a domináns dominánsa (II7). Helyette állhat a ♯IV fokú szűkített szeptim is.','VII':'Mollbéli VII. fok: a párhuzamos dúr dominánsa, a III. fokba vezet.','III':'Mollban a párhuzamos dúr tonikája; dúrban a III. fok.','VI':'VI. fok: mollban gyakran a tonika helyén áll (a–G–C helyett F–G–C).'};
+function sabChord(key,dg){const r=at(key[1],key[2],dg.l,dg.s);return mk(r.L,r.a,dg.q,dg.lab)}
+
+/* ---------- 2. Könczei-akkordkörök ---------- */
+const KM=[
+{m:1,n:'Dúrbéli Dom–T',modes:['dur','moll'],ex:[
+['1.a','V – – – | I – – – | V – – – | I – – – / V – – – | I – – – | V – – – | I – – –'],
+['1.b','V – V7 – | I – vD – | V – V7 – | I – vD – / V – V7 – | I – vD – | V – V7 – | I – – –'],
+['1.c','V vD V V7 | I V7 I vD | V vD V V7 | I V7 I vD / V vD V V7 | I V7 I vD | V vD V V7 | I V7 I I'],
+['2.a','V – I – | V – I – | V – I – | V – I –'],
+['2.b','V V7 I vD | V V7 I vD | V V7 I vD | V V7 I I'],
+['3.a','I – – – | V – I – | I – – – | V – I –'],
+['3.b','I – vD – | V V7 I I | I – vD – | V V7 I I'],
+['3.c','I V7 I vD | V V7 I I | I V7 I vD | V V7 I I'],
+['4.a','I – V – | I – – – | I – V – | I – – –'],
+['4.b','I vD V V7 | I V7 I I | I vD V V7 | I V7 I I']]},
+{m:2,n:'Dúrbéli szubdomináns, váltódomináns',modes:['dur','moll'],ex:[
+['5.a','I – – – | IV – – – | V – – – | I – – – / I – – – | IV – – – | V – – – | I – – –'],
+['5.b','I – mdI7 – | IV – vD – | V – V7 – | I – – – / I – mdI7 – | IV – vD – | V – V7 – | I – – –'],
+['5.c','I V7 I mdI7 | IV mdI7 IV vD | V vD V V7 | I V7 I I / I V7 I mdI7 | IV mdI7 IV vD | V vD V V7 | I V7 I I'],
+['6.a','I – IV – | V – I – | I – IV – | V – I –'],
+['6.b','I mdI7 IV vD | V V7 I I | I mdI7 IV vD | V V7 I I'],
+['7.a','IV – – – | I – – – | V – – – | I – – – / IV – – – | I – – – | V – – – | I – – –'],
+['7.b','IV – V7 – | I – vD – | V – V7 – | I – mdI7 – / IV – V7 – | I – vD – | V – V7 – | I – – –'],
+['7.c','IV mdI7 IV V7 | I V7 I vD | V vD V V7 | I V7 I mdI7 / IV mdI7 IV V7 | I V7 I vD | V vD V V7 | I V7 I I'],
+['8.a','IV – I – | V – I – | IV – I – | V – I –'],
+['8.b','IV V7 I vD | V V7 I mdI7 | IV V7 I vD | V V7 I I'],
+['9.a','I – – – | IV – V – | I – V – | I – – –'],
+['9.b','I – mdI7 – | IV – V7 – | I – V7 – | I V7 I –'],
+['9.c','I V7 I mdI7 | IV vD V V7 | I vD V V7 | I V7 I I'],
+['10.a','I – – – | mdII – – – | V – – – | I – – –'],
+['10.b','I – mdVI7 – | II – mdII7 – | V – V7 – | I – – –'],
+['10.c','I V7 I mdVI7 | II mdVI7 II mdII7 | V vD V V7 | I V7 I I'],
+['10.d','I mdIII7 VI mdVI7 | II mdVI7 II mdII7 | V vD V V7 | I V7 I I'],
+['11.a','I – mdII – | V – I – | I – mdII – | V – I –'],
+['11.b','I mdVI7 II mdII7 | V V7 I I | I mdVI7 II mdII7 | V V7 I I'],
+['11.c','I mdIII7 VI mdII7 | V V7 I I | I mdIII7 VI mdII7 | V V7 I I'],
+['12.a','I – – – | V – I – | V – – – | vD – V –'],
+['12.b','I – vD – | V V7 I vD | V – mdVI7 – | vD – V –'],
+['12.c','I mdIII7 VI vD | V V7 I vD | V mdVII7 III mdVI7 | vD vD V V'],
+['13.a','I – IV – | V – I – | V – I – | mdII – V –'],
+['13.b','I mdI7 IV vD | V V7 I vD | V V7 I mdVI7 | mdII mdII7 V V']]},
+{m:4,n:'Mollbéli VII–III',modes:['moll'],ex:[
+['14.a','VII – – – | III – – – | VII – – – | III – – – / VII – – – | III – – – | V – – – | I – – –'],
+['14.b','VII – mdVII7 – | III – mdIV7 – | VII – mdVII7 – | III – mdIV7 – / VII – mdVII7 – | III – vD – | V – V7 – | I – – –'],
+['14.c','VII mdIV7 VII mdVII7 | III mdVII7 III mdIV7 | VII mdIV7 VII mdVII7 | III mdVII7 III mdIV7 / VII mdIV7 VII mdVII7 | III mdVII7 III vD | V vD V V7 | I V7 I I'],
+['15.a','VII – III – | VII – III – | VII – III – | V – I –'],
+['15.b','VII mdVII7 III mdIV7 | VII mdVII7 III mdIV7 | VII mdVII7 III vD | V V7 I I'],
+['16.a','I – – – | IV – – – | VII – – – | III – V – / I – – – | IV – – – | V – – – | I – – –'],
+['16.b','I – mdI7 – | IV – mdIV7 – | VII – mdVII7 – | III – V7 – / I – mdI7 – | IV – vD – | V – V7 – | I – – –'],
+['16.c','I V7 I mdI7 | IV mdI7 IV mdIV7 | VII mdIV7 VII mdVII7 | III vD V V7 / I V7 I mdI7 | V mdI7 IV vD | V vD V V7 | I V7 I I'],
+['17.a','I – IV – | VII – III V | I – IV – | V – I –'],
+['17.b','I mdI7 IV mdIV7 | VII mdVII7 III V7 | I mdI7 IV vD | V V7 I I'],
+['18.a','I V I I | V mdII V V / VII – III – | V – I – | VII – III – | V – I –'],
+['18.b','I V7 I vD | V vD V mdIV7 / VII mdVII7 III vD | V V7 I I | VII mdVII7 III vD | V V7 I I']]},
+{m:5,n:'Dúrbéli VI. fok',modes:['dur'],ex:[
+['19.a','I – VI – | II – V – | I – – –'],
+['19.b','I mdIII7 VI mdVI7 | II mdII7 V V7 | I V7 I I'],
+['20.a','I – mdII7 – | V – I – | VI – mdII7 – | V – I –'],
+['20.b','I mdIII7 VI mdII7 | V V7 I mdIII7 | VI mdVI7 II mdII7 | V V7 I I'],
+['21.a','I – – – | IV – II – | V – – – | I – – –'],
+['21.b','I V7 I mdI7 | IV mdVI7 II mdII7 | V mdII7 V V7 | I V7 I I'],
+['21.c','I mdIII7 VI mdI7 | IV mdVI7 II mdII7 | V mdII7 V V7 | I V7 I I'],
+['21.d','I mdIII7 VI mdVI7 | II mdVI7 II mdII7 | V mdII7 V V7 | I V7 I I']]},
+{m:6,n:'Mollbéli VI. fok',modes:['moll'],ex:[
+['22.a','VII – III – | VI – III – | VII – III – | V – I –'],
+['22.b','VII mdVII7 III mdIII7 | VI mdVII7 III mdIV7 | VII mdVII7 III vD | V V7 I I'],
+['23.a','VI – III – | VII – III – | VI – III – | V – I –'],
+['23.b','VI mdVII7 III mdIV7 | VII mdVII7 III mdIII7 | VI mdVII7 III vD | V V7 I I'],
+['24.a','VI – – – | VII – – – | III – – –'],
+['24.b','VI – mdIV7 – | VII – mdVII7 – | III – – –'],
+['24.c','VI mdIII7 VI mdIV7 | VII mdIV7 VII mdVII7 | III mdVII7 III III'],
+['24.d','VI mdI7 IV mdIV7 | VII mdIV7 VII mdVII7 | III mdVII7 III III']]}];
+const KX=['10.b','10.c','10.d','11.b','11.c','12.b','12.c','13.b'];/* Könczei: a 3. modul (moll) ezek kivételével veszi át az 1–2. modul példáit */
+const kList=mode=>{const o=[];KM.forEach((M,mi)=>{if(!M.modes.includes(mode))return;M.ex.forEach((e,ei)=>{if(mode==='moll'&&M.m<=2&&KX.includes(e[0]))return;o.push({mi,ei,id:e[0],s:e[1],M})})});return o};
+const kModLabel=(M,mode)=>M.m<=2&&mode==='moll'?`3. modul: mollbéli főfokok és ᵥD (az ${M.m}. modul példái)`:`${M.m}. modul: ${M.n}`;
+const RN=['I','II','III','IV','V','VI','VII'],DR={dur:{r:[0,2,4,5,7,9,11],q:['maj','min','min','maj','maj','min','maj']},moll:{r:[0,2,3,5,7,8,10],q:['min','maj','maj','min','maj','maj','maj']}};
+function kChord(tok,mode,key){if(tok==='vD'){const r=at(key[1],key[2],1,2);return mk(r.L,r.a,'d7','ᵥD')}
+const m=tok.match(/^(md)?(VII|VI|V|IV|III|II|I)(7)?$/);if(!m)throw new Error('token '+tok);const d=RN.indexOf(m[2]),r=at(key[1],key[2],d,DR[mode].r[d]);
+const q=m[3]?'d7':m[1]?'maj':DR[mode].q[d];return mk(r.L,r.a,q,(m[1]?'md':'')+m[2]+(m[3]||''))}
+
+/* ---------- 3. Legényesek ---------- */
+const LEG=__LEG__;
+const isKontra=L=>/Mgt|15044/.test(L.ap);/* Farkas János háromhúros kontrával kísért felvételei (csak lókottában lejegyezve) */
+function parseTok(tk){let s=tk;const dim=s.endsWith('°');if(dim)s=s.slice(0,-1);const sev=!dim&&s.endsWith('7');if(sev)s=s.slice(0,-1);
+const minor=s[0]!==s[0].toUpperCase();const S=s[0].toUpperCase()+s.slice(1).toLowerCase();let L,a=0;
+if(S==='B'){L=6;a=-1}else{L=LET.indexOf(S[0]);const r=S.slice(1);a=r==='isz'?1:(r==='esz'||r==='sz')?-1:0}
+if(L<0)throw new Error('chord '+tk);return mk(L,a,dim?'o7':sev?'d7':minor?'min':'maj',tk)}
+
+/* ---------- fogás-kereső ---------- */
+const SN=['C','G','D','A'],BASE=[0,7,14,21],FIN=[0,1,1,2,2,3,3,4];
+const FG=['üres húr','1. ujj (alacsony)','1. ujj','2. ujj (alacsony)','2. ujj (magas)','3. ujj','3. ujj (magas)','4. ujj'];
+function cands(ch){const out=[];for(let p=0;p<3;p++)for(let o1=0;o1<8;o1++)for(let o2=0;o2<8;o2++){const n1=BASE[p]+o1,n2=BASE[p+1]+o2;if(n2-n1===12||n2===n1)continue;const t1=ch.tones.find(x=>x.pc===n1%12),t2=ch.tones.find(x=>x.pc===n2%12);if(!t1||!t2||t1.pc===t2.pc)continue;
+const f1=FIN[o1],f2=FIN[o2];let pen=0;if(f1&&f2&&f1===f2){if(o1!==o2)continue;pen+=2.5}
+const R=[t1.role,t2.role];if(ch.q==='d7'){pen+=R.includes('terc')&&R.includes('szeptim')?0:(R.includes('terc')||R.includes('szeptim'))?7:9}else if(ch.q==='o7'){pen+=R.includes('alap')?0:2}else{pen+=R.includes('terc')?0:3.5}
+if(o1===7)pen+=.6;if(o2===7)pen+=.6;if(o1===6)pen+=.3;if(o2===6)pen+=.3;
+out.push({p,pen,ns:[{s:p,o:o1,n:n1,t:t1},{s:p+1,o:o2,n:n2,t:t2}]})}return out}
+/* háromhúros kontra (G–D–A): hármasfogás, húronként egy hang */
+const B3=[7,14,21];
+function cands3(ch){const out=[];for(let a=0;a<8;a++)for(let b=0;b<8;b++)for(let c=0;c<8;c++){const os=[a,b,c],ns=os.map((o,i)=>({s:i,o,n:B3[i]+o,t:ch.tones.find(x=>x.pc===(B3[i]+o)%12)}));if(ns.some(x=>!x.t))continue;
+/* ujjkiosztás: különböző fogott magasság = külön ujj, növekvő sorrendben; azonos magasság = lapos ujj */
+const ds=[...new Set(os.filter(o=>o>0))].sort((x,y)=>x-y),fm={};let fp=0,ok=true;ds.forEach(o=>{const f=Math.max(FIN[o],fp+1);if(f>4)ok=false;fm[o]=f;fp=f});if(!ok||(ds.length&&ds[ds.length-1]-ds[0]>5))continue;
+ns.forEach(x=>x.f=x.o?fm[x.o]:0);let pen=0;const cnt={};os.forEach(o=>{if(o)cnt[o]=(cnt[o]||0)+1});for(const o in cnt)if(cnt[o]>1)pen+=fm[o]===4?1.5:.4;
+const R=new Set(ns.map(x=>x.t.role)),dup=3-R.size;
+if(ch.q==='d7'){pen+=(R.has('terc')?0:4)+(R.has('szeptim')?0:4)+(R.has('alap')?0:1)}else if(ch.q==='o7'){pen+=dup*.8}else{pen+=(R.has('terc')?0:4)+(R.has('alap')?0:2.5)+dup*.8}
+os.forEach(o=>{if(o===7)pen+=.9;else if(o>=5)pen+=.4});out.push({p:1,pen,ns})}return out}
+function solve(chs,three){if(!chs.length)return[];const C=chs.map(three?cands3:cands);let prev=C[0].map(v=>({c:v.pen+(v.p===1?0:1),b:-1}));const back=[prev];
+for(let i=1;i<C.length;i++){const cur=C[i].map(v=>{let best=1e9,bi=-1;C[i-1].forEach((u,j)=>{let mv=0,same=chs[i].name!==chs[i-1].name;v.ns.forEach((x,k)=>{const d=Math.abs(x.n-u.ns[k].n);mv+=d;if(d)same=false});const c=prev[j].c+v.pen+mv+1.5*Math.abs(v.p-u.p)+(same?5:0);if(c<best){best=c;bi=j}});return{c:best,b:bi}});back.push(cur);prev=cur}
+let j=prev.reduce((bi,x,i)=>x.c<prev[bi].c?i:bi,0);const res=[];for(let i=C.length-1;i>=0;i--){res.unshift(C[i][j]);j=back[i][j].b}return res}
+
+/* ---------- darab = slotok + események ----------
+   slot: {bar, ev (esemény indexe vagy -1 = szünet), dur (negyedben), tok, hold, hid, cad} */
+function finish(slots,chOf,three){const evs=[];let last=null;slots.forEach(s=>{if(s.rest){s.ev=-1;last=null;return}
+if(s.hold){s.ev=evs.length-1;return}const ch=chOf(s);if(last&&last.name===ch.name){s.ev=evs.length-1;s.same=true;return}evs.push(ch);s.ev=evs.length-1;last=ch});
+const v=solve(evs,three);return{slots,evs,v,three:!!three}}
+const cache={};
+function piece(){const id=st.ch==='sab'?`s${st.mode}${st.k}${st.t}`:st.ch==='kon'?`k${st.mode}${st.k}${st.km}`:`l${st.li}.${st.sec}`;if(cache[id])return cache[id];let P;
+if(st.ch==='sab'){const key=KEYS[st.mode][st.k];P=finish(T[st.mode][st.t].c.map((dg,i)=>({bar:i,dur:4,dg})),s=>sabChord(key,s.dg))}
+else if(st.ch==='kon'){const key=KEYS[st.mode][st.k],E=kList(st.mode)[st.km],slots=[];let b=0;E.s.split('/').forEach((line,li)=>line.split('|').forEach(bar=>{bar.trim().split(/\s+/).forEach((tk,i)=>slots.push({bar:b,dur:1,tok:tk,hold:tk==='–',line:li}));b++}));
+P=finish(slots,s=>kChord(s.tok,st.mode,key))}
+else{const sec=LEG[st.li].s[st.sec],slots=[];sec.m.forEach((toks,b)=>{const n=toks.length;
+if(n===1)slots.push({bar:b,dur:2,tok:toks[0],rest:toks[0]==='x'});
+else if(n===2)toks.forEach(tk=>slots.push({bar:b,dur:1,tok:tk,rest:tk==='x'}));
+else if(n===3){toks.forEach(tk=>slots.push({bar:b,dur:.5,tok:tk,cad:true}));const ret=toks[2]===toks[0];slots.push({bar:b,dur:.5,tok:toks[2],cad:true,hid:true,rest:ret})}
+else toks.forEach(tk=>slots.push({bar:b,dur:.5,tok:tk,cad:true}))});
+P=finish(slots,s=>parseTok(s.tok),isKontra(LEG[st.li]))}
+return cache[id]=P}
+
+const RH={lassu:{n:'Lassú csárdás',t:84,d:'4/4: a bőgő az 1. és 3. ütésre szól (alaphang, kvint), a brácsa negyedekben mind a négyre, a 2. és 4. hangsúlyos.'},
+friss:{n:'Friss csárdás',t:132,d:'2/4, gyors: a bőgő minden ütésre szól, a brácsa folyamatos nyolcadokban, hangsúly az utóütéseken.'},
+legenyes:{n:'Legényes',t:132,d:'Gyors 2/4: ütésenként két rövid, összekötött vonás (a második hangsúlyos), utána szünet; a bőgő ugyanígy, ütésenként. A sorvégi zárlatokban (pl. a E a) a brácsa nyolcadonként vált.'},
+kitart:{n:'Kitartott',t:72,d:'Akkordonként egy hosszú vonás, amíg az akkord tart; a bőgő csak az elejére szól. A fogások és a tiszta intonáció begyakorlására.'}};
+const RHS={sab:['lassu','friss','kitart'],kon:['lassu','friss','kitart'],leg:['legenyes','kitart']};
+const $=i=>document.getElementById(i);
+let st={ch:'sab',mode:'dur',k:0,t:0,km:0,li:0,sec:0,pos:0,rh:'lassu',tempo:84,loop:false},ac=null,pl=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const disp=l=>String(l).replace(/^vD$/,'ᵥD');
+
+function ctlHtml(){if(st.ch==='leg'){const L=LEG[st.li];
+return`<div class="pick one"><div><label for="lsel">Legényes (Magyarlóna)</label><select id="lsel">${LEG.map((x,i)=>`<option value="${i}">${x.n}. ${esc(x.t)}</option>`).join('')}</select></div></div>
+<div class="chips" id="secs"><span class="lbl">Rész</span>${L.s.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===st.sec}">${esc(s.l)}</button>`).join('')}</div>`}
+let h=`<div class="pick"><div><label for="mode">Dúr vagy moll</label><select id="mode"><option value="dur">Dúr</option><option value="moll">Moll</option></select></div><div><label for="key">Hangnem</label><select id="key">${KEYS[st.mode].map((x,i)=>`<option value="${i}">${keyName(st.mode,i)}</option>`).join('')}</select></div></div>`;
+if(st.ch==='sab')h+=`<div class="chips" id="tpl">${T[st.mode].map((x,i)=>`<button data-t="${i}" aria-pressed="${i===st.t}">${x.id}) ${x.n}</button>`).join('')}</div>`;
+else{const Ls=kList(st.mode),cur=Ls[st.km];let last=-1;h+=`<div class="pick one" style="margin-top:10px"><div><label for="ksel">Akkordkör</label><select id="ksel">`;
+Ls.forEach((e,i)=>{if(e.mi!==last){if(last>=0)h+='</optgroup>';h+=`<optgroup label="${esc(kModLabel(e.M,st.mode))}">`;last=e.mi}h+=`<option value="${i}">${e.id} ${e.id.endsWith('a')?'– harmóniaváz':''}</option>`});
+h+=`</optgroup></select></div></div><div class="chips" id="kvar">${Ls.filter(e=>e.mi===cur.mi&&e.id.split('.')[0]===cur.id.split('.')[0]).map(e=>`<button data-km="${Ls.indexOf(e)}" aria-pressed="${e===cur}">${e.id}</button>`).join('')}</div>`}
+return h}
+
+function seqHtml(P){const pos=st.pos;
+if(st.ch==='sab')return`<div class="seq">${P.slots.map((s,i)=>{const c=P.evs[s.ev];return`<button data-p="${i}" aria-pressed="${i===pos}">${c.name}<span>${c.lab}</span></button>`}).join('')}</div>`;
+const nb=P.slots.length?P.slots[P.slots.length-1].bar+1:0;let h='<div class="bars">';
+for(let b=0;b<nb;b++){if(st.ch==='kon'){const s0=P.slots.find(s=>s.bar===b);const prevLine=b>0?P.slots.find(s=>s.bar===b-1).line:0;if(b>0&&s0.line!==prevLine)h+='<div class="sline">folytatás</div>'}
+h+=`<div class="bar"><span class="no">${b+1}</span>`;
+P.slots.forEach((s,i)=>{if(s.bar!==b||s.hid)return;const ev=s.ev>=0?P.evs[s.ev]:null,on=i===pos;let cls='',txt,sub='';
+if(s.rest){cls='r';txt='–';sub='szünet'}else if(s.hold||s.same){cls='h';txt=st.ch==='kon'?'–':ev.name}else{txt=ev.name;if(st.ch==='kon')sub=disp(ev.lab)}
+if(s.cad)cls+=' c8';if(ev&&!s.rest&&pos>=0&&P.slots[pos]&&P.slots[pos].ev===s.ev&&!on)cls+=' ev';
+h+=`<button data-p="${i}" class="${cls}" aria-pressed="${on}" aria-label="${b+1}. ütem: ${s.rest?'szünet':esc(ev.name)}">${esc(txt)}${sub?`<span>${esc(sub)}</span>`:''}</button>`});h+='</div>'}
+return h+'</div>'}
+
+function evAt(P,pos){let s=P.slots[pos];if(!s||s.ev<0){for(let i=pos;i>=0;i--)if(P.slots[i].ev>=0)return P.slots[i].ev;for(let i=pos;i<P.slots.length;i++)if(P.slots[i].ev>=0)return P.slots[i].ev;return 0}return s.ev}
+
+function draw(){const P=piece();if(st.pos>=P.slots.length)st.pos=0;
+document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.ch));
+$('ctl').innerHTML=ctlHtml();if($('mode'))$('mode').value=st.mode;if($('key'))$('key').value=st.k;if($('ksel'))$('ksel').value=st.km;if($('lsel'))$('lsel').value=st.li;
+let title='';if(st.ch==='sab'){const tp=T[st.mode][st.t];title=`${keyName(st.mode,st.k)} · ${tp.n}<small>${tp.f}</small>`}
+else if(st.ch==='kon'){const E=kList(st.mode)[st.km];title=`${keyName(st.mode,st.k)} · ${E.id}<small>${esc(kModLabel(E.M,st.mode))} · ${E.id.endsWith('a')?'harmóniaváz (a)': 'összekötő akkordokkal bonyolítva'} · ütemenként 4 ütés, „–” = az előző akkord tart</small>`}
+else{const L=LEG[st.li],S=L.s[st.sec];title=`${L.n}. ${esc(L.t)}<small>${esc(L.ap)} · ${esc(S.l)} rész · forma: ${esc(L.f)}</small>`}
+$('tname').innerHTML=title;$('seq').innerHTML=seqHtml(P);
+const ei=evAt(P,st.pos),ch=P.evs[ei],v=P.v[ei],pv=P.v[(ei+P.v.length-1)%P.v.length];
+const K3=P.three,SNx=K3?["G","D","A"]:SN,X=K3?[84,160,236]:[64,128,192,256],Y=o=>o===0?34:56+o*38;let h=`<rect x="36" y="50" width="248" height="300" rx="6" fill="var(--ebony)"/><rect x="34" y="46" width="252" height="7" rx="2" fill="#d8cfc2"/>`;
+for(let o=1;o<=7;o++)h+=`<line x1="38" y1="${56+o*38}" x2="282" y2="${56+o*38}" stroke="#4a4246" stroke-dasharray="3 5"/><text x="26" y="${56+o*38+4}" text-anchor="end" font-size="11" fill="var(--mut)">+${o}</text>`;
+X.forEach((x,i)=>{h+=`<line x1="${x}" y1="46" x2="${x}" y2="350" stroke="#cfc6b8" stroke-width="${2.6-i*.45}"/><text x="${x}" y="16" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">${SNx[i]}</text>`});
+if(P.v.length>1)pv.ns.forEach(({s,o})=>{if(v.ns.some(x=>x.s===s&&x.o===o))return;h+=`<circle cx="${X[s]}" cy="${Y(o)}" r="13" fill="none" stroke="#c9a0aa" stroke-width="2" stroke-dasharray="4 3"/>`});
+v.ns.forEach(({s,o,t,f})=>{const x=X[s],y=Y(o),r=s===X.length-1;h+=`<circle cx="${x}" cy="${y}" r="14" fill="var(--gold)" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#2b1d00">${f??FIN[o]}</text><text x="${x+(r?-20:20)}" y="${y+5}" text-anchor="${r?'end':'start'}" font-size="13" font-weight="700" fill="${o===0?'var(--ink)':'#fff'}">${t.n}</text>`});
+$('fb').innerHTML=h;
+const line=({s,o,t,f})=>`<p><span class="k">${SNx[s]} húr</span><b>${t.n}</b> · ${f===undefined?FG[o]:(o?f+'. ujj, +'+o+' félhang':'üres húr')} · ${t.role}</p>`;
+const lab=st.ch==='leg'?'':disp(ch.lab),tip=st.ch==='leg'?'':(TIP[lab]||TIP[lab.replace(/7$/,'')]||(/^md/.test(lab)?`Mellékdomináns: a(z) ${lab.replace(/^md|7$/g,'')}. fokra épülő domináns akkord, a kvarttal feljebb (kvinttel lejjebb) lévő fokba húz.`:''));
+$('nfo').innerHTML=`<h3>${esc(ch.name)} ${lab?`<span>${esc(lab)}</span>`:''}</h3><p style="color:var(--mut)">Hangjai: ${ch.tones.map(x=>x.n).join(' – ')}</p>${K3?'<p style="color:var(--mut)">Háromhúros kontra (G–D–A), hármasfogás: a lapos láb miatt mindhárom húr egyszerre szól.</p>':''}${v.ns.map(line).join('')}<p style="color:var(--mut)">${tip}${ch.q==='d7'&&!K3&&!v.ns.some(x=>x.t.role==='terc')?' Itt alaphang + szeptim szól, mert a terc–szeptim fogás innen messze esne. A szeptim a lényeg, a tercet a dallam adja.':''}${ch.q==='o7'?' Szűkített szeptim: bármely két hangja megfelel, mert mind a négy hang egyenlő távolságra (kis terc) van egymástól.':''}</p>`;
+drawRh();drawExt();save()}
+
+function drawRh(){if(!RHS[st.ch].includes(st.rh)){st.rh=RHS[st.ch][0];st.tempo=RH[st.rh].t}
+$('rh').innerHTML=RHS[st.ch].map(r=>`<button data-r="${r}" aria-pressed="${r===st.rh}">${RH[r].n}</button>`).join('')+`<p>${RH[st.rh].d}</p>`;
+$('tempo').value=st.tempo;$('bpm').textContent=st.tempo;$('loopk').checked=st.loop;
+$('loopl').textContent=st.ch==='leg'?'A részek egymás után: a rész végén a következő rész jön':(st.ch==='kon'?'Hangnemeken körbe: az akkordkör végén a következő hangnem jön':'Hangnemeken körbe: a sablon végén a következő hangnem jön')}
+
+const KSRC=`<div class="src"><p><b>Forrás:</b> Könczei Bálint: <i>A népzenei összhangzattan alapjai.</i> Publio, 2025. IV. fejezet: „Gyakran ismétlődő akkordkörök”. Az akkordkörök fokjelzéseit a könyvből vettem át; a fogásokat, a hangnemekbe tételt és a lejátszást ez az oldal számolja.</p></div>`;
+function allKeysTable(rows){return`<table>${rows}</table>`}
+function drawExt(){let h='';
+if(st.ch==='sab'){const tp=T[st.mode][st.t];h=`<h2>${tp.id}) ${tp.n} minden ${st.mode==='dur'?'dúr':'moll'} hangnemben</h2>`+allKeysTable(KEYS[st.mode].map((x,i)=>{const key=KEYS[st.mode][i];return`<tr class="${i===st.k?'cur':''}"><td>${keyName(st.mode,i)}</td><td>${tp.c.map(dg=>sabChord(key,dg).name).join(' · ')}</td><td><button data-k="${i}">Fogólapra</button></td></tr>`}).join(''))}
+else if(st.ch==='kon'){const E=kList(st.mode)[st.km];
+h=`<h2>${E.id} minden ${st.mode==='dur'?'dúr':'moll'} hangnemben</h2>`+allKeysTable(KEYS[st.mode].map((x,i)=>{const key=KEYS[st.mode][i];const names=[];let last='';E.s.replace(/\//g,'|').split('|').forEach(bar=>{const b=bar.trim().split(/\s+/).map(tk=>tk==='–'?'–':kChord(tk,st.mode,key).name);names.push(b.join(' '))});return`<tr class="${i===st.k?'cur':''}"><td>${keyName(st.mode,i)}</td><td>${names.join(' | ')}</td><td><button data-k="${i}">Fogólapra</button></td></tr>`}).join(''))+
+`<h3>Jelölések</h3><ul><li><b>a)</b> a harmóniaváz; <b>b), c), d)</b> ugyanaz összekötő akkordokkal: előbb félütemenként (felező mozgás), majd negyedenként (negyedelő mozgás), az akkordot a saját dominánsa előzi meg.</li><li><b>ᵥD</b> = váltódomináns, a domináns dominánsa (II7). Dúrban helyette ♯IV°7, mollban IV(+6), ♯VIø7 vagy IIø7 is állhat.</li><li><b>md X7</b> = mellékdomináns: az X fokra épülő domináns szeptim, amely a négy fokkal feljebb lévő akkordba old (pl. mdI7 → IV, mdVI7 → II).</li><li>A domináns szeptim helyett a terce fölötti szűkített szeptim is szólhat: három közös hangjuk van.</li>${st.mode==='moll'?'<li>Mollban a VII. fok a párhuzamos dúr dominánsa (a-mollban G → C), a VI. fok pedig a tonika helyén is állhat.</li>':''}</ul>`+KSRC}
+else{const L=LEG[st.li];
+h=`<h2>${L.n}. legényes</h2><p><span class="tag">${esc(L.ap)}</span> forma: ${esc(L.f)}</p>`;
+if(L.z)h+=`<h3>A dallam meghallgatása</h3><p><a href="https://zti.hungaricana.hu/hu/${L.z}/" target="_blank" rel="noopener">ZTI Hungaricana, ${L.z}. rekord</a> — ${esc(L.zn)}. Magyarlóna, gyűjtötte Kallós Zoltán és Martin György; prímás Kovács Simon „Buráló”, brácsa Culi János „Kucsi”, bőgő Kovács György.</p>`;
+else h+=`<h3>A dallam meghallgatása</h3><p>Ehhez a jelzethez nem találtam közvetlen online linket. Az 1969-es magyarlónai felvételek a ZTI Hungaricana adatbázisában kereshetők (helység: Magyarlóna, műfaj: legényes); a füzet AP-jelzete alapján lehet azonosítani.</p><p><a href="https://zti.hungaricana.hu/hu/" target="_blank" rel="noopener">ZTI Hungaricana népzenei adatbázis</a></p>`;
+h+=`<h3>Ki kíséri?</h3><p>${isKontra(L)?'A Farkas János-féle (1969. szeptember) gyűjtés: háromhúros kontra, túlnyomóan dúr akkordokkal, egyszerűsített harmonizálással. Ehhez a stílushoz illik a háromhúros brácsád.':'Culi János „Kucsi” (1969. április), négyhúros brácsán: dúr, domináns szeptim, moll és szűkített akkordok, a dallamhoz simuló, kis lépésű akkordmenetek.'}</p>
+<h3>Mire figyelj?</h3><ul><li>A lókotta csak a harmóniák váza: Culi a valóságban átmenő hangokkal és fordításokkal köti össze őket. A számolt fogás a legkisebb mozgású utat mutatja, ami közel áll ehhez a játékmódhoz.</li><li>A sorvégi lezáró (pl. a E a) nyolcadonként vált: ⊓ v ⊓.</li>${isKontra(L)?'<li>Itt a fogólap háromhúros kontrát mutat (G–D–A hangolás), hármasfogásokkal, ahogy Farkas János játszotta.</li>':'<li>Háromhúros brácsán a C húrt hagyd el: ha a számolt fogás a C–G húrpáron van, keress fölötte azonos funkciójú hangpárt (a domináns helyett szólhat a terce fölötti szűkített is).</li>'}</ul>
+<div class="src"><p><b>Forrás:</b> Árendás Péter lejegyzései: magyarlónai legényesek brácsa- és bőgőkísérete (Budapest, 1993). Az akkordjeleket a füzet lókottájából írtam át, ütemenként; a brácsakíséret ritmusvariációit és a hegedűszólamot nem.</p></div>
+<p style="font-size:13px;color:var(--mut)">További hanganyag: <a href="https://hagyomanyokhaza.hu/en/node/8167" target="_blank" rel="noopener">Magyarlónai legényes (Czine Márton tánca, 1969) — Hagyományok Háza, utóhangosított táncfilm</a></p>`}
+$('ext').innerHTML=h}
+function save(){try{localStorage.setItem('csardas-sablon2',JSON.stringify(st))}catch(e){}}
+
+/* ---------- hang ---------- */
+function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}ac.resume();return ac}
+function tone(f,t0,d,type,vol,cut){const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();o.type=type;o.frequency.value=f;lp.type='lowpass';lp.frequency.value=cut;g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+Math.min(.03,d/5));g.gain.setValueAtTime(vol,t0+d*.65);g.gain.linearRampToValueAtTime(.0001,t0+d);o.connect(lp);lp.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d+.05)}
+const vf=n=>130.81*Math.pow(2,n/12);
+function vla(v,t,d,vol){const k=v.ns.length===3?.8:1;v.ns.forEach(x=>tone(vf(x.n),t,d,'sawtooth',vol*k,1900))}
+function bass(pc,t,d){tone(65.41*Math.pow(2,pc/12),t,d,'triangle',.24,900)}
+function one(){try{if(!ctx())return;const P=piece(),ei=evAt(P,st.pos);vla(P.v[ei],ac.currentTime,1.3,.065);bass(P.evs[ei].rpc,ac.currentTime,1.2)}catch(e){}}
+function stopPlay(){if(pl){clearInterval(pl.iv);pl.ui.forEach(clearTimeout)}pl=null;$('start').textContent='Lejátszás'}
+/* nyolcad-rács: minden nyolcadhoz slot, ütemen belüli hely */
+function grid(P){const g=[];let bar=-1,q=0;P.slots.forEach((s,i)=>{if(s.bar!==bar){bar=s.bar;q=0}const n=Math.max(1,Math.round(s.dur*2));for(let k=0;k<n;k++)g.push({i,s,q:q++,first:k===0})});return g}
+function startPlay(){if(!ctx())return;stopPlay();const P=piece(),G=grid(P);let gi=G.findIndex(x=>x.i===st.pos&&x.first);if(gi<0)gi=0;
+pl={next:ac.currentTime+.12,gi,G,P,ui:[],cnt:0};
+const tick=()=>{while(pl&&pl.next<ac.currentTime+.25){const {G,P}=pl,e=G[pl.gi],beat=60/st.tempo,e8=beat/2,t=pl.next,s=e.s,r=st.rh;
+if(e.first){const i=e.i;pl.ui.push(setTimeout(()=>{if(pl){st.pos=i;draw()}},Math.max(0,(t-ac.currentTime)*1000)))}
+if(s.ev>=0&&!s.rest){const ch=P.evs[s.ev],v=P.v[s.ev],evStart=e.first&&!s.same&&!s.hold;if(evStart)pl.cnt=0;const fifth=(ch.rpc+7)%12;
+if(r==='kitart'){if(evStart){let n=0;for(let j=pl.gi;j<G.length&&(G[j].s.ev===s.ev&&!G[j].s.rest);j++)n++;bass(ch.rpc,t,Math.min(n*e8,4*beat)*.9);vla(v,t,n*e8*.95,.065)}}
+else if(s.cad){vla(v,t,e8*.7,e.q%2?.05:.08);if(e.first&&e.q%2===0)bass(ch.rpc,t,e8*.8)}
+else if(r==='legenyes'){if(e.q%2===0){vla(v,t,e8*.45,.045);vla(v,t+e8*.5,e8*.45,.085);bass(pl.cnt%2?fifth:ch.rpc,t,e8*.9);pl.cnt++}}
+else if(r==='friss'){vla(v,t,e8*.75,e.q%2?.075:.03);if(e.q%2===0){bass(pl.cnt%2?fifth:ch.rpc,t,e8*1.6);pl.cnt++}}
+else{if(e.q%2===0){vla(v,t,e8*1.6,(e.q/2)%2?.075:.035);if(e.q===0||e.q===4||evStart){bass(evStart||pl.cnt%2===0?ch.rpc:fifth,t,e8*1.8);pl.cnt++}}}}
+pl.next+=e8;pl.gi++;
+if(pl.gi>=G.length){pl.gi=0;if(st.loop){if(st.ch==='leg'){st.sec=(st.sec+1)%LEG[st.li].s.length}else{st.k=(st.k+1)%KEYS[st.mode].length}st.pos=0;pl.P=piece();pl.G=grid(pl.P)}}}};
+tick();pl.iv=setInterval(tick,50);$('start').textContent='Leállítás'}
+
+function evStep(d){stopPlay();const P=piece();const cur=evAt(P,st.pos);let n=(cur+d+P.evs.length)%P.evs.length;st.pos=P.slots.findIndex(s=>s.ev===n&&!s.hid);draw();one()}
+
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopPlay();st.ch=b.dataset.c;st.pos=0;if(st.ch==='kon'&&!kList(st.mode)[st.km])st.km=0;draw()};
+$('ctl').onchange=e=>{stopPlay();const id=e.target.id;
+if(id==='mode'){st.mode=e.target.value;st.k=0;st.t=0;st.km=0}else if(id==='key'){st.k=+e.target.value}else if(id==='ksel'){st.km=+e.target.value}else if(id==='lsel'){st.li=+e.target.value;st.sec=0}
+st.pos=0;draw()};
+$('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopPlay();if(b.dataset.t)st.t=+b.dataset.t;if(b.dataset.km)st.km=+b.dataset.km;if(b.dataset.s)st.sec=+b.dataset.s;st.pos=0;draw()};
+$('seq').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopPlay();st.pos=+b.dataset.p;draw();one()};
+$('ext').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;st.k=+b.dataset.k;st.pos=0;draw()};
+$('rh').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.rh=b.dataset.r;st.tempo=RH[st.rh].t;drawRh();save()};
+$('tempo').oninput=e=>{st.tempo=+e.target.value;$('bpm').textContent=st.tempo;save()};
+$('loopk').onchange=e=>{st.loop=e.target.checked;save()};
+$('start').onclick=()=>pl?stopPlay():startPlay();
+$('one').onclick=one;
+$('prev').onclick=()=>evStep(-1);
+$('next').onclick=()=>evStep(1);
+
+addEventListener('claude:export',e=>{const rows=[];
+['dur','moll'].forEach(m=>T[m].forEach(tp=>KEYS[m].forEach((x,ki)=>rows.push({'Fejezet':'Sablon','Darab':`${tp.id}) ${tp.n} (${tp.f})`,'Hangnem':keyName(m,ki),'Akkordok':tp.c.map(dg=>sabChord(KEYS[m][ki],dg).name).join(' – ')}))));
+['dur','moll'].forEach(m=>kList(m).forEach(E=>KEYS[m].forEach((x,ki)=>rows.push({'Fejezet':'Könczei-akkordkör','Darab':`${E.id} (${kModLabel(E.M,m)})`,'Hangnem':keyName(m,ki),'Akkordok':E.s.replace(/\//g,'|').split('|').map(b=>b.trim().split(/\s+/).map(tk=>tk==='–'?'–':kChord(tk,m,KEYS[m][ki]).name).join(' ')).join(' | ')}))));
+LEG.forEach(L=>L.s.forEach(S=>rows.push({'Fejezet':'Legényes','Darab':`${L.n}. ${L.t} (${L.ap})`,'Hangnem':S.l+' rész','Akkordok':S.m.map(b=>b.join(' ')).join(' | ')})));
+e.detail.setRows('#ext',rows)});
+
+function start(d){let s=d&&d.ch?d:null;if(!s){try{s=JSON.parse(localStorage.getItem('csardas-sablon2')||'null')}catch(e){}}
+if(s){if(RHS[s.ch])st.ch=s.ch;if(KEYS[s.mode])st.mode=s.mode;if(Number.isInteger(s.k)&&KEYS[st.mode][s.k])st.k=s.k;if(Number.isInteger(s.t)&&T[st.mode][s.t])st.t=s.t;if(Number.isInteger(s.km)&&kList(st.mode)[s.km])st.km=s.km;
+if(Number.isInteger(s.li)&&LEG[s.li])st.li=s.li;if(Number.isInteger(s.sec)&&LEG[st.li].s[s.sec])st.sec=s.sec;if(RH[s.rh])st.rh=s.rh;if(s.tempo>=50&&s.tempo<=180)st.tempo=s.tempo;st.loop=!!s.loop;if(Number.isInteger(s.pos)&&s.pos>=0)st.pos=s.pos}
+draw()}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
