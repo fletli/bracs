@@ -261,26 +261,27 @@ ns.forEach(x=>x.f=x.o?fm[x.o]:0);let pen=0;const cnt={};os.forEach(o=>{if(o)cnt[
 const R=new Set(ns.map(x=>x.t.role)),dup=3-R.size;
 if(ch.q==='d7'){pen+=(R.has('terc')?0:4)+(R.has('szeptim')?0:4)+(R.has('alap')?0:1)}else if(ch.q==='o7'){pen+=dup*.8}else{pen+=(R.has('terc')?0:4)+(R.has('alap')?0:2.5)+dup*.8}
 os.forEach(o=>{if(o===7)pen+=.9;else if(o>=5)pen+=.4});out.push({p:1,pen,ns})}return out}
-function solve(chs,three){if(!chs.length)return[];const C=chs.map(three?cands3:cands);let prev=C[0].map(v=>({c:v.pen+(v.p===1?0:1),b:-1}));const back=[prev];
+/* low: csak a C–G és a G–D húrpár (mély fekvésű kíséret), az A húr kimarad */
+function solve(chs,three,low){if(!chs.length)return[];const C=chs.map(three?cands3:low?c=>cands(c).filter(v=>v.p<2):cands);let prev=C[0].map(v=>({c:v.pen+(low||v.p===1?0:1),b:-1}));const back=[prev];
 for(let i=1;i<C.length;i++){const cur=C[i].map(v=>{let best=1e9,bi=-1;C[i-1].forEach((u,j)=>{let mv=0,same=chs[i].name!==chs[i-1].name;v.ns.forEach((x,k)=>{const d=Math.abs(x.n-u.ns[k].n);mv+=d;if(d)same=false});const c=prev[j].c+v.pen+mv+1.5*Math.abs(v.p-u.p)+(same?5:0);if(c<best){best=c;bi=j}});return{c:best,b:bi}});back.push(cur);prev=cur}
 let j=prev.reduce((bi,x,i)=>x.c<prev[bi].c?i:bi,0);const res=[];for(let i=C.length-1;i>=0;i--){res.unshift(C[i][j]);j=back[i][j].b}return res}
 
 /* ---------- darab = slotok + események ----------
    slot: {bar, ev (esemény indexe vagy -1 = szünet), dur (negyedben), tok, hold, hid, cad} */
-function finish(slots,chOf,three){const evs=[];let last=null;slots.forEach(s=>{if(s.rest){s.ev=-1;last=null;return}
+function finish(slots,chOf,three,low){const evs=[];let last=null;slots.forEach(s=>{if(s.rest){s.ev=-1;last=null;return}
 if(s.hold){s.ev=evs.length-1;return}const ch=chOf(s);if(last&&last.name===ch.name){s.ev=evs.length-1;s.same=true;return}evs.push(ch);s.ev=evs.length-1;last=ch});
-const v=solve(evs,three);return{slots,evs,v,three:!!three}}
+const v=solve(evs,three,low);return{slots,evs,v,three:!!three}}
 const cache={};
-function piece(){const id=st.ch==='sab'?`s${st.mode}${st.k}${st.t}`:st.ch==='kon'?`k${st.mode}${st.k}${st.km}`:`l${st.li}.${st.sec}`;if(cache[id])return cache[id];let P;
-if(st.ch==='sab'){const key=KEYS[st.mode][st.k];P=finish(T[st.mode][st.t].c.map((dg,i)=>({bar:i,dur:4,dg})),s=>sabChord(key,s.dg))}
+function piece(){const low=st.reg==='low',id=st.ch==='sab'?`s${st.reg}${st.mode}${st.k}.${st.t}`:st.ch==='kon'?`k${st.reg}${st.mode}${st.k}.${st.km}`:`l${st.reg}${st.li}.${st.sec}`;if(cache[id])return cache[id];let P;
+if(st.ch==='sab'){const key=KEYS[st.mode][st.k];P=finish(T[st.mode][st.t].c.map((dg,i)=>({bar:i,dur:4,dg})),s=>sabChord(key,s.dg),false,low)}
 else if(st.ch==='kon'){const key=KEYS[st.mode][st.k],E=kList(st.mode)[st.km],slots=[];let b=0;E.s.split('/').forEach((line,li)=>line.split('|').forEach(bar=>{bar.trim().split(/\s+/).forEach((tk,i)=>slots.push({bar:b,dur:1,tok:tk,hold:tk==='–',line:li}));b++}));
-P=finish(slots,s=>kChord(s.tok,st.mode,key))}
+P=finish(slots,s=>kChord(s.tok,st.mode,key),false,low)}
 else{const sec=LEG[st.li].s[st.sec],slots=[];sec.m.forEach((toks,b)=>{const n=toks.length;
 if(n===1)slots.push({bar:b,dur:2,tok:toks[0],rest:toks[0]==='x'});
 else if(n===2)toks.forEach(tk=>slots.push({bar:b,dur:1,tok:tk,rest:tk==='x'}));
 else if(n===3){toks.forEach(tk=>slots.push({bar:b,dur:.5,tok:tk,cad:true}));const ret=toks[2]===toks[0];slots.push({bar:b,dur:.5,tok:toks[2],cad:true,hid:true,rest:ret})}
 else toks.forEach(tk=>slots.push({bar:b,dur:.5,tok:tk,cad:true}))});
-P=finish(slots,s=>parseTok(s.tok),isKontra(LEG[st.li]))}
+P=finish(slots,s=>parseTok(s.tok),isKontra(LEG[st.li]),low)}
 return cache[id]=P}
 
 const RH={lassu:{n:'Lassú csárdás',t:84,d:'4/4: a bőgő az 1. és 3. ütésre szól (alaphang, kvint), a brácsa negyedekben mind a négyre, a 2. és 4. hangsúlyos.'},
@@ -289,19 +290,20 @@ legenyes:{n:'Legényes',t:132,d:'Gyors 2/4: ütésenként két rövid, összekö
 kitart:{n:'Kitartott',t:72,d:'Akkordonként egy hosszú vonás, amíg az akkord tart; a bőgő csak az elejére szól. A fogások és a tiszta intonáció begyakorlására.'}};
 const RHS={sab:['lassu','friss','kitart'],kon:['lassu','friss','kitart'],leg:['legenyes','kitart']};
 const $=i=>document.getElementById(i);
-let st={ch:'sab',mode:'dur',k:0,t:0,km:0,li:0,sec:0,pos:0,rh:'lassu',tempo:84,loop:false},ac=null,pl=null;
+let st={ch:'sab',mode:'dur',k:0,t:0,km:0,li:0,sec:0,pos:0,rh:'lassu',tempo:84,loop:false,reg:'low'},ac=null,pl=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const disp=l=>String(l).replace(/^vD$/,'ᵥD');
 
+const regHtml=()=>`<div class="chips" id="regs"><span class="lbl">Húrok</span>${[['low','C–G–D (mély)'],['all','Mind a négy']].map(([r,n])=>`<button data-g="${r}" aria-pressed="${r===st.reg}">${n}</button>`).join('')}</div>`;
 function ctlHtml(){if(st.ch==='leg'){const L=LEG[st.li];
 return`<div class="pick one"><div><label for="lsel">Legényes (Magyarlóna)</label><select id="lsel">${LEG.map((x,i)=>`<option value="${i}">${x.n}. ${esc(x.t)}</option>`).join('')}</select></div></div>
-<div class="chips" id="secs"><span class="lbl">Rész</span>${L.s.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===st.sec}">${esc(s.l)}</button>`).join('')}</div>`}
+<div class="chips" id="secs"><span class="lbl">Rész</span>${L.s.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===st.sec}">${esc(s.l)}</button>`).join('')}</div>${isKontra(L)?'':regHtml()}`}
 let h=`<div class="pick"><div><label for="mode">Dúr vagy moll</label><select id="mode"><option value="dur">Dúr</option><option value="moll">Moll</option></select></div><div><label for="key">Hangnem</label><select id="key">${KEYS[st.mode].map((x,i)=>`<option value="${i}">${keyName(st.mode,i)}</option>`).join('')}</select></div></div>`;
 if(st.ch==='sab')h+=`<div class="chips" id="tpl">${T[st.mode].map((x,i)=>`<button data-t="${i}" aria-pressed="${i===st.t}">${x.id}) ${x.n}</button>`).join('')}</div>`;
 else{const Ls=kList(st.mode),cur=Ls[st.km];let last=-1;h+=`<div class="pick one" style="margin-top:10px"><div><label for="ksel">Akkordkör</label><select id="ksel">`;
 Ls.forEach((e,i)=>{if(e.mi!==last){if(last>=0)h+='</optgroup>';h+=`<optgroup label="${esc(kModLabel(e.M,st.mode))}">`;last=e.mi}h+=`<option value="${i}">${e.id} ${e.id.endsWith('a')?'– harmóniaváz':''}</option>`});
 h+=`</optgroup></select></div></div><div class="chips" id="kvar">${Ls.filter(e=>e.mi===cur.mi&&e.id.split('.')[0]===cur.id.split('.')[0]).map(e=>`<button data-km="${Ls.indexOf(e)}" aria-pressed="${e===cur}">${e.id}</button>`).join('')}</div>`}
-return h}
+return h+regHtml()}
 
 function seqHtml(P){const pos=st.pos;
 if(st.ch==='sab')return`<div class="seq">${P.slots.map((s,i)=>{const c=P.evs[s.ev];return`<button data-p="${i}" aria-pressed="${i===pos}">${c.name}<span>${c.lab}</span></button>`}).join('')}</div>`;
@@ -388,7 +390,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopPlay()
 $('ctl').onchange=e=>{stopPlay();const id=e.target.id;
 if(id==='mode'){st.mode=e.target.value;st.k=0;st.t=0;st.km=0}else if(id==='key'){st.k=+e.target.value}else if(id==='ksel'){st.km=+e.target.value}else if(id==='lsel'){st.li=+e.target.value;st.sec=0}
 st.pos=0;draw()};
-$('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopPlay();if(b.dataset.t)st.t=+b.dataset.t;if(b.dataset.km)st.km=+b.dataset.km;if(b.dataset.s)st.sec=+b.dataset.s;st.pos=0;draw()};
+$('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopPlay();if(b.dataset.g){st.reg=b.dataset.g;draw();return}if(b.dataset.t)st.t=+b.dataset.t;if(b.dataset.km)st.km=+b.dataset.km;if(b.dataset.s)st.sec=+b.dataset.s;st.pos=0;draw()};
 $('seq').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopPlay();st.pos=+b.dataset.p;draw();one()};
 $('ext').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;st.k=+b.dataset.k;st.pos=0;draw()};
 $('rh').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.rh=b.dataset.r;st.tempo=RH[st.rh].t;drawRh();save()};
@@ -407,7 +409,7 @@ e.detail.setRows('#ext',rows)});
 
 function start(d){let s=d&&d.ch?d:null;if(!s){try{s=JSON.parse(localStorage.getItem('csardas-sablon2')||'null')}catch(e){}}
 if(s){if(RHS[s.ch])st.ch=s.ch;if(KEYS[s.mode])st.mode=s.mode;if(Number.isInteger(s.k)&&KEYS[st.mode][s.k])st.k=s.k;if(Number.isInteger(s.t)&&T[st.mode][s.t])st.t=s.t;if(Number.isInteger(s.km)&&kList(st.mode)[s.km])st.km=s.km;
-if(Number.isInteger(s.li)&&LEG[s.li])st.li=s.li;if(Number.isInteger(s.sec)&&LEG[st.li].s[s.sec])st.sec=s.sec;if(RH[s.rh])st.rh=s.rh;if(s.tempo>=50&&s.tempo<=180)st.tempo=s.tempo;st.loop=!!s.loop;if(Number.isInteger(s.pos)&&s.pos>=0)st.pos=s.pos}
+if(Number.isInteger(s.li)&&LEG[s.li])st.li=s.li;if(Number.isInteger(s.sec)&&LEG[st.li].s[s.sec])st.sec=s.sec;if(RH[s.rh])st.rh=s.rh;if(s.tempo>=50&&s.tempo<=180)st.tempo=s.tempo;st.loop=!!s.loop;if(s.reg==='all')st.reg='all';if(Number.isInteger(s.pos)&&s.pos>=0)st.pos=s.pos}
 draw()}
 window.claude?.hot?.snapshot?.(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
