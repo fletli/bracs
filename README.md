@@ -23,3 +23,12 @@ Minden akkordhoz számolt fogás tartozik (brácsán kettősfogás, kontrán há
 - Könczei Bálint: *A népzenei összhangzattan alapjai.* Publio, 2025. IV. fejezet: „Gyakran ismétlődő akkordkörök”.
 - Árendás Péter lejegyzései: magyarlónai legényesek brácsa- és bőgőkísérete (Budapest, 1993). Az akkordjelek a füzet lókottájából átírva.
 - Felvételek: ZTI Hungaricana népzenei adatbázis (zti.hungaricana.hu).
+
+## Kitétel (CI/CD)
+
+A `main` ágra történő minden push után a `.github/workflows/pages.yml` újraépíti az `index.html`-t a forrásból, ellenőrzi a szkriptet, majd GitHub Pages-re teszi ki a **https://bracs.gplearn.ing** címre. Kézzel is indítható az Actions fülön (*Run workflow*).
+
+Egyszeri beállítás:
+
+1. GitHub: *Settings → Pages → Build and deployment → Source:* **GitHub Actions**; *Custom domain:* `bracs.gplearn.ing`, majd *Enforce HTTPS*.
+2. DNS: `bracs` CNAME rekord → `fletli.github.io` (Cloudflare-en „DNS only”, szürke felhővel, amíg a GitHub kiadja a tanúsítványt).
